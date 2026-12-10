@@ -10,13 +10,9 @@ Ante esta necesidad, se plantea desarrollar FoodControl, un sistema que permita 
 
 # 3. Usuarios
 
-1. Líder del Proyecto: Coordinación de las actividades del equipo, organización del cronograma, supervisión de los avances y verificación del cumplimiento de los objetivos establecidos.
+Administrador: encargado de gestionar los productos del menú, consultar las ventas y supervisar las operaciones del restaurante.
 
-2. Desarrollador de Lógica y Datos: Diseño e implementación de las clases del modelo, gestión de estructuras de datos y desarrollo de las funcionalidades relacionadas con el registro, consulta, modificación y eliminación de productos.
-
-3. Desarrollador de Funcionalidades: Implementación de la gestión de mesas, registro y administración de pedidos, cálculo de totales de consumo y desarrollo de las reglas de negocio del restaurante.
-
-4. Responsable de Calidad y Documentación: Elaboración y actualización de la documentación, diseño del diagrama UML, ejecución de pruebas, verificación del funcionamiento del sistema y apoyo en la integración de los componentes del aplicativo.
+Mesero: encargado de consultar las mesas disponibles, registrar pedidos, agregar productos y consultar el estado de los pedidos.
 
 # 4. Objetivo general
 
@@ -47,7 +43,13 @@ Desarrollar FoodControl, un sistema de gestión de restaurantes en Java que medi
 
 # 7. Integrantes y responsabilidades
 
+1. Líder del Proyecto: Coordinación de las actividades del equipo, organización del cronograma, supervisión de los avances y verificación del cumplimiento de los objetivos establecidos.
 
+2. Desarrollador de Lógica y Datos: Diseño e implementación de las clases del modelo, gestión de estructuras de datos y desarrollo de las funcionalidades relacionadas con el registro, consulta, modificación y eliminación de productos.
+
+3. Desarrollador de Funcionalidades: Implementación de la gestión de mesas, registro y administración de pedidos, cálculo de totales de consumo y desarrollo de las reglas de negocio del restaurante.
+
+4. Responsable de Calidad y Documentación: Elaboración y actualización de la documentación, diseño del diagrama UML, ejecución de pruebas, verificación del funcionamiento del sistema y apoyo en la integración de los componentes del aplicativo.
 
 # 8. Cronograma
 
