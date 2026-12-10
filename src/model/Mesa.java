@@ -3,7 +3,7 @@ package model;
 public class Mesa {
 
     private int numero;
-    private EstadoMesa estado;
+    private String estado;
 
     public Mesa(int numero) {
         this.numero = numero;
@@ -14,16 +14,16 @@ public class Mesa {
         return numero;
     }
 
-    public EstadoMesa getEstado() {
+    public String getEstado() {
         return estado;
     }
 
-    public void setEstado(EstadoMesa estado) {
+    public void setEstado(String estado) {
         this.estado = estado;
     }
 
     public boolean estaDisponible() {
-        return estado == EstadoMesa.DISPONIBLE;
+        return estado.equals(EstadoMesa.DISPONIBLE);
     }
 
     public void ocupar() {

@@ -1,39 +1,11 @@
 package model;
 
-public class DetallePedido {
+public class EstadoPedido {
 
-    private Producto producto;
-    private int cantidad;
-    private double precioUnitario;
-
-    public DetallePedido(Producto producto, int cantidad) {
-        this.producto = producto;
-        this.cantidad = cantidad;
-        this.precioUnitario = producto.getPrecio();
-    }
-
-    public Producto getProducto() {
-        return producto;
-    }
-
-    public int getCantidad() {
-        return cantidad;
-    }
-
-    public double getPrecioUnitario() {
-        return precioUnitario;
-    }
-
-    public void setCantidad(int cantidad) {
-        this.cantidad = cantidad;
-    }
-
-    public double calcularSubtotal() {
-        return precioUnitario * cantidad;
-    }
-
-    @Override
-    public String toString() {
-        return "Producto: " + producto.getNombre() + "Cantidad: " + cantidad + "Precio unitario: $" + precioUnitario + "Subtotal: $" + calcularSubtotal();
-    }
+    public static final String PENDIENTE = "PENDIENTE";
+    public static final String EN_PREPARACION = "EN PREPARACIÓN";
+    public static final String FINALIZADO = "FINALIZADO";
+    public static final String CANCELADO = "CANCELADO";
 }
+
+

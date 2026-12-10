@@ -1,42 +1,54 @@
 
 package model;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Date;
 
 public class Pedido {
 
     private int codigo;
     private Mesa mesa;
     private ArrayList<DetallePedido> detalles;
-    private EstadoPedido estado;
-    private LocalDateTime fecha;
+    private String estado;
+    private Date fecha;
 
     public Pedido(int codigo, Mesa mesa) {
         this.codigo = codigo;
         this.mesa = mesa;
         this.detalles = new ArrayList<>();
         this.estado = EstadoPedido.PENDIENTE;
-        this.fecha = LocalDateTime.now();
+        this.fecha = new Date();
     }
 
     public int getCodigo() {
         return codigo;
     }
 
+    public void setCodigo(int codigo) {
+        this.codigo = codigo;
+    }
+
     public Mesa getMesa() {
         return mesa;
     }
 
-    public ArrayList<DetallePedido> getDetalles() {
-        return new ArrayList<>(detalles);
+    public void setMesa(Mesa mesa) {
+        this.mesa = mesa;
     }
 
-    public EstadoPedido getEstado() {
+    public ArrayList<DetallePedido> getDetalles() {
+        return detalles;
+    }
+
+    public String getEstado() {
         return estado;
     }
 
-    public LocalDateTime getFecha() {
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+
+    public Date getFecha() {
         return fecha;
     }
 
@@ -44,27 +56,8 @@ public class Pedido {
         detalles.add(detalle);
     }
 
-    public double calcularTotal() {
-        double total = 0;
-
-        for (DetallePedido detalle : detalles) {
-            total += detalle.calcularSubtotal();
-        }
-
-        return total;
-    }
-
-    public void cambiarEstado(EstadoPedido estado) {
-        this.estado = estado;
-    }
-
-    public void cancelar() {
-        this.estado = EstadoPedido.CANCELADO;
-    }
-
-    @Override
-    public String toString() {
-        return "Pedido: " + codigo + "Mesa: " + mesa.getNumero() + "Estado: " + estado + "Fecha: " + fecha + "Cantidad de productos: " + detalles.size() + "Total: $" + calcularTotal();
+    public void eliminarDetalle(DetallePedido detalle) {
+        detalles.remove(detalle);
     }
 }
 
