@@ -1,0 +1,345 @@
+@startuml diagrama-clases
+' =====================================================================
+' FoodControl - Diagrama de clases
+' Fuente editable. Exportar a SVG/PNG con PlantUML:
+'   java -jar plantuml.jar -tsvg docs/uml/diagrama-clases.puml
+' o pegando este archivo en https://www.plantuml.com/plantuml
+' =====================================================================
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam defaultFontName "Segoe UI"
+skinparam classFontStyle bold
+skinparam classBackgroundColor #F7FDF7
+skinparam classBorderColor #1B5E20
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #1B5E20
+skinparam arrowColor #1B5E20
+
+package "app" #E8F5E9 {
+    class Main {
+        + {static} main(args : String[]) : void
+    }
+    class DatosIniciales {
+        - DatosIniciales()
+        + {static} cargar(productoService : ProductoService, mesaService : MesaService) : void
+    }
+}
+
+package "view" #E8F5E9 {
+    class MenuPrincipal {
+        - productoView : ProductoView
+        - mesaView : MesaView
+        - pedidoView : PedidoView
+        - ventaView : VentaView
+        - consola : Consola
+        + MenuPrincipal(...)
+        + iniciar() : void
+    }
+    class Consola {
+        - scanner : Scanner
+        + imprimir(texto : String) : void
+        + imprimirTitulo(titulo : String) : void
+        + leerEntero(mensaje : String) : int
+        + leerEnteroEntre(mensaje : String, min : int, max : int) : int
+        + leerDecimal(mensaje : String) : double
+        + leerTexto(mensaje : String) : String
+        + leerTextoObligatorio(mensaje : String) : String
+        + leerConfirmacion(mensaje : String) : boolean
+        + cerrar() : void
+    }
+    class ProductoView {
+        - productoService : ProductoService
+        - consola : Consola
+        + mostrarMenu() : void
+        - registrar() : void
+        - actualizar() : void
+        - eliminar() : void
+        - buscar() : void
+        - mostrarListado(titulo : String, productos : List<Producto>) : void
+    }
+    class MesaView {
+        - mesaService : MesaService
+        - consola : Consola
+        + mostrarMenu() : void
+        + mostrarMesas() : void
+        - reservar() : void
+        - liberar() : void
+        - registrar() : void
+    }
+    class PedidoView {
+        - pedidoService : PedidoService
+        - productoService : ProductoService
+        - mesaService : MesaService
+        - consola : Consola
+        + mostrarMenu() : void
+        + mostrarPedidos() : void
+        - registrarPedido() : void
+        - actualizarEstado() : void
+        - cancelarPedido() : void
+        - mapEstado(opcion : int) : EstadoPedido
+    }
+    class VentaView {
+        - ventaService : VentaService
+        - consola : Consola
+        + mostrarMenu() : void
+        - mostrarVentas(ventas : List<Venta>, titulo : String) : void
+        - mostrarResumenTotal() : void
+        - mostrarVentasDelDia() : void
+    }
+}
+
+package "service" #E8F5E9 {
+    class ProductoService {
+        - repository : ProductoRepository
+        + ProductoService(repository : ProductoRepository)
+        + registrarPlato(...) : Producto
+        + registrarBebida(...) : Producto
+        + actualizar(codigo : int, ...) : void
+        + eliminar(codigo : int) : void
+        + buscar(codigo : int) : Producto
+        + listar() : List<Producto>
+        + listarPorCategoria(categoria : String) : List<Producto>
+        + buscarPorNombre(texto : String) : List<Producto>
+        - validarProducto(...) : void
+    }
+    class MesaService {
+        - repository : MesaRepository
+        + MesaService(repository : MesaRepository)
+        + registrar(numero : int) : Mesa
+        + reservar(numero : int, cliente : String) : void
+        + liberar(numero : int) : void
+        + buscar(numero : int) : Mesa
+        + listar() : List<Mesa>
+    }
+    class PedidoService {
+        - pedidoRepository : PedidoRepository
+        - mesaRepository : MesaRepository
+        - productoRepository : ProductoRepository
+        - ventaRepository : VentaRepository
+        + PedidoService(...)
+        + iniciarPedido(numeroMesa : int) : Pedido
+        + agregarProducto(pedido : Pedido, codigoProducto : int, cantidad : int) : void
+        + confirmarPedido(pedido : Pedido) : void
+        + cambiarEstado(codigo : int, nuevoEstado : EstadoPedido) : void
+        + cancelar(codigo : int) : void
+        + buscar(codigo : int) : Pedido
+        + listar() : List<Pedido>
+    }
+    class VentaService {
+        - repository : VentaRepository
+        + VentaService(repository : VentaRepository)
+        + listar() : List<Venta>
+        + listarPorFecha(fecha : LocalDate) : List<Venta>
+        + calcularTotalVendido() : double
+        + calcularTotalPorFecha(fecha : LocalDate) : double
+        + contarVentas() : int
+    }
+}
+
+package "repository" #E8F5E9 {
+    class ProductoRepository {
+        - productos : List<Producto>
+        + guardar(producto : Producto) : boolean
+        + buscarPorCodigo(codigo : int) : Producto
+        + listarTodos() : List<Producto>
+        + eliminar(codigo : int) : boolean
+        + estaVacio() : boolean
+    }
+    class MesaRepository {
+        - mesas : List<Mesa>
+        + guardar(mesa : Mesa) : boolean
+        + buscarPorNumero(numero : int) : Mesa
+        + listarTodas() : List<Mesa>
+        + eliminar(numero : int) : boolean
+        + cantidad() : int
+    }
+    class PedidoRepository {
+        - pedidos : List<Pedido>
+        - ultimoCodigo : int
+        + siguienteCodigo() : int
+        + guardar(pedido : Pedido) : boolean
+        + buscarPorCodigo(codigo : int) : Pedido
+        + listarTodos() : List<Pedido>
+        + estaVacio() : boolean
+    }
+    class VentaRepository {
+        - ventas : List<Venta>
+        - ultimoCodigo : int
+        + siguienteCodigo() : int
+        + guardar(venta : Venta) : boolean
+        + buscarPorCodigo(codigo : int) : Venta
+        + listarTodas() : List<Venta>
+        + estaVacio() : boolean
+    }
+}
+
+package "model" #E8F5E9 {
+    abstract class Producto {
+        - codigo : int
+        - nombre : String
+        - descripcion : String
+        - precio : double
+        - existencia : int
+        # Producto(codigo : int, nombre : String, descripcion : String, precio : double, existencia : int)
+        + {abstract} getCategoria() : String
+        + getCodigo() : int
+        + getNombre() : String
+        + setNombre(nombre : String) : void
+        + getDescripcion() : String
+        + setDescripcion(descripcion : String) : void
+        + getPrecio() : double
+        + setPrecio(precio : double) : void
+        + getExistencia() : int
+        + setExistencia(existencia : int) : void
+        + hayExistencia(cantidad : int) : boolean
+        + descontarExistencia(cantidad : int) : void
+        + reponerExistencia(cantidad : int) : void
+        + calcularSubtotal(cantidad : int) : double
+        + describir() : String
+    }
+    class Plato {
+        + {static} CATEGORIA : String
+        - esColombiano : boolean
+        + Plato(codigo : int, nombre : String, descripcion : String, precio : double, existencia : int, esColombiano : boolean)
+        + getCategoria() : String
+        + describir() : String
+    }
+    class Bebida {
+        + {static} CATEGORIA : String
+        - mililitros : int
+        + Bebida(codigo : int, nombre : String, descripcion : String, precio : double, existencia : int, mililitros : int)
+        + getCategoria() : String
+        + describir() : String
+    }
+    class Mesa {
+        - numero : int
+        - estado : EstadoMesa
+        - cliente : String
+        + Mesa(numero : int)
+        + getNumero() : int
+        + getEstado() : EstadoMesa
+        + getCliente() : String
+        + isDisponible() : boolean
+        + reservar(cliente : String) : void
+        + liberar() : void
+        + describir() : String
+    }
+    class Pedido {
+        - codigo : int
+        - mesa : Mesa
+        - detalles : List<DetallePedido>
+        - estado : EstadoPedido
+        - fecha : LocalDate
+        + Pedido(codigo : int, mesa : Mesa)
+        + getCodigo() : int
+        + getMesa() : Mesa
+        + getDetalles() : List<DetallePedido>
+        + getEstado() : EstadoPedido
+        + setEstado(estado : EstadoPedido) : void
+        + getFecha() : LocalDate
+        + isVacio() : boolean
+        + agregarProducto(producto : Producto, cantidad : int) : void
+        + cantidadDe(producto : Producto) : int
+        + calcularTotal() : double
+        + describir() : String
+    }
+    class DetallePedido {
+        - producto : Producto
+        - cantidad : int
+        + DetallePedido(producto : Producto, cantidad : int)
+        + getProducto() : Producto
+        + getCantidad() : int
+        + calcularSubtotal() : double
+        + describir() : String
+    }
+    class Venta {
+        - codigo : int
+        - pedido : Pedido
+        - fecha : LocalDate
+        - total : double
+        + Venta(codigo : int, pedido : Pedido)
+        + getCodigo() : int
+        + getPedido() : Pedido
+        + getFecha() : LocalDate
+        + getTotal() : double
+        + describir() : String
+    }
+    enum EstadoMesa {
+        DISPONIBLE
+        OCUPADA
+        + getEtiqueta() : String
+    }
+    enum EstadoPedido {
+        PENDIENTE
+        EN_PREPARACION
+        LISTO
+        ENTREGADO
+        CANCELADO
+        + getEtiqueta() : String
+        + esFinal() : boolean
+    }
+}
+
+package "exception" #E8F5E9 {
+    class NegocioException {
+        + NegocioException(mensaje : String)
+    }
+}
+
+' ------------------------- Relaciones -------------------------
+
+Main ..> MenuPrincipal : crea
+Main ..> ProductoService
+Main ..> MesaService
+Main ..> PedidoService
+Main ..> VentaService
+Main ..> Consola
+DatosIniciales ..> ProductoService
+DatosIniciales ..> MesaService
+
+MenuPrincipal *-- "1" ProductoView
+MenuPrincipal *-- "1" MesaView
+MenuPrincipal *-- "1" PedidoView
+MenuPrincipal *-- "1" VentaView
+MenuPrincipal --> "1" Consola
+
+ProductoView --> "1" ProductoService
+MesaView --> "1" MesaService
+PedidoView --> "1" PedidoService
+PedidoView --> "1" ProductoService
+PedidoView --> "1" MesaService
+VentaView --> "1" VentaService
+
+ProductoService --> "1" ProductoRepository
+MesaService --> "1" MesaRepository
+PedidoService --> "1" PedidoRepository
+PedidoService --> "1" MesaRepository
+PedidoService --> "1" ProductoRepository
+PedidoService --> "1" VentaRepository
+VentaService --> "1" VentaRepository
+
+ProductoService ..> NegocioException
+MesaService ..> NegocioException
+PedidoService ..> NegocioException
+VentaService ..> NegocioException
+
+ProductoRepository o-- "0..*" Producto
+MesaRepository o-- "0..*" Mesa
+PedidoRepository o-- "0..*" Pedido
+VentaRepository o-- "0..*" Venta
+
+Pedido *-- "1..*" DetallePedido
+DetallePedido --> "1" Producto
+Pedido --> "1" Mesa
+Venta --> "1" Pedido
+Mesa --> "1" EstadoMesa
+Pedido --> "1" EstadoPedido
+
+Producto <|-- Plato
+Producto <|-- Bebida
+
+@enduml
