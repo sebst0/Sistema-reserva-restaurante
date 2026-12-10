@@ -2,6 +2,12 @@
 
 # Arquitectura multicapa
 
+
+# FoodControl – Sistema de Gestión de un Restaurante
+
+## Estructura del proyecto
+
+```text
 FoodControl/
 │
 ├── README.md
@@ -54,3 +60,4 @@ FoodControl/
 │       └── VentaView.java
 │
 └── .gitignore
+```
