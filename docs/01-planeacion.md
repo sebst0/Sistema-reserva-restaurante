@@ -1,90 +1,74 @@
-**Nombre del proyecto:** programa de inventario.
+# 1. Nombre del proyecto
 
-## **Problema:**
+**FoodControl – Sistema de Gestión de un Restaurante**
 
-En muchos restaurantes, el control de los productos e ingredientes disponibles se realiza de manera manual, utilizando cuadernos, hojas de cálculo o registros poco organizados. Esta situación puede generar dificultades para conocer las cantidades existentes, identificar productos agotados y calcular el valor total del inventario.
+# 2. Problema
 
-La falta de un sistema organizado puede ocasionar errores en el registro de productos, duplicidad de información, pérdidas económicas y dificultades para tomar decisiones sobre la compra de nuevos insumos. Además, cuando no se conoce con precisión la cantidad de productos disponibles, se corre el riesgo de quedarse sin ingredientes necesarios para la preparación de los alimentos.
+En muchos restaurantes, el registro de pedidos, la administración de los productos del menú y el control de las mesas se realizan de manera manual, esta situación puede generar errores al tomar pedidos, dificultades para calcular el valor de las cuentas, confusiones sobre la disponibilidad de las mesas y falta de control sobre las ventas realizadas.
 
-Por esta razón, se propone desarrollar un Sistema de Inventario de un Restaurante en Java, que permita registrar, consultar y listar los productos, validar la información ingresada y calcular el valor total del inventario. De esta manera, se busca mejorar la organización, facilitar el control de los productos disponibles y contribuir a una administración más eficiente de los recursos del restaurante.
+Ante esta necesidad, se plantea desarrollar FoodControl, un sistema que permita organizar y facilitar las principales actividades administrativas de un restaurante, centralizando la información de sus productos, mesas, pedidos y ventas.
 
-## **USUARIOS:**
+# 3. Usuarios
 
-|usuarios|descripcion|interaccion con el sistema|
-|--------|-----------|--------------------------|
-|Administrador del restaurante|Persona encargada de supervisar y controlar el inventario.|Registra productos, consulta existencias, busca productos y revisa el valor total del inventario.|
-Encargado del inventario|Persona responsable de mantener actualizada la información de los productos.|Registra nuevos productos, consulta cantidades disponibles y verifica la información almacenada.|
-Propietario del restaurante|Persona que supervisa los recursos y la administración del negocio.|Consulta los productos registrados y el valor total del inventario para conocer el estado de los recursos.
-----------------------------------------------------
+1. Líder del Proyecto: Coordinación de las actividades del equipo, organización del cronograma, supervisión de los avances y verificación del cumplimiento de los objetivos establecidos.
+
+2. Desarrollador de Lógica y Datos: Diseño e implementación de las clases del modelo, gestión de estructuras de datos y desarrollo de las funcionalidades relacionadas con el registro, consulta, modificación y eliminación de productos.
+
+3. Desarrollador de Funcionalidades: Implementación de la gestión de mesas, registro y administración de pedidos, cálculo de totales de consumo y desarrollo de las reglas de negocio del restaurante.
+
+4. Responsable de Calidad y Documentación: Elaboración y actualización de la documentación, diseño del diagrama UML, ejecución de pruebas, verificación del funcionamiento del sistema y apoyo en la integración de los componentes del aplicativo.
+
+# 4. Objetivo general
+
+Desarrollar FoodControl, un sistema de gestión de restaurantes en Java que mediante una aplicación de consola y una arquitectura multicapa basada en Programación Orientada a Objetos, facilite el manejo de mesas, el registro de pedidos y el seguimiento de las ventas, incorporando mecanismos de validación y pruebas que aseguren el correcto funcionamiento del aplicativo, junto con el uso de Git/GitHub para el control de versiones.
+
+# 5. Alcance
+
+- Registro, consulta, modificación y eliminación de productos del menú.
+- Clasificación de productos en platos y bebidas.
+- Registro y consulta de mesas del restaurante.
+- Control del estado de las mesas, identificando cuáles están disponibles y ocupadas.
+- Creación de pedidos asociados a una mesa.
+- Incorporación de diferentes productos y cantidades en cada pedido.
+- Cálculo automático de subtotales y totales de los pedidos.
+- Consulta, actualización de estado y cancelación de pedidos.
+- Consulta del total de ventas correspondientes a los pedidos finalizados.
+
+# 6. Fuera de alcance
+
+- Desarrollo de una interfaz gráfica.
+- Implementación de una base de datos.
+- Pagos electrónicos o integración con plataformas bancarias.
+- Gestión de domicilios y entregas a domicilio.
+- Sistema de reservas anticipadas de mesas.
+- Control detallado de inventario de ingredientes.
+- Generación de facturas electrónicas.
+- Integración con impresoras de recibos.
+
+# 7. Integrantes y responsabilidades
 
 
 
+# 8. Cronograma
 
+(4 de dic - 7 de dic) analisis de sistema e implementacion del diseño, como la arquitectura
 
-## **OBJETIVO GENERAL:**
+(8 de dic) se empieza con el desarrolo del modelo y los datos que se requieren.
 
-alcanzar a crear una aplicacion capaz de registrar todos los movimientos del restaurante en el dia, como las reservas y lo que consume cada cliente en estas mismas, generando un inventario de los ingresos que entraron en el dia de manera ordenada.
+(9 de dic - 10 de dic) se crea el sistema como tal, con su codigo y que sea funcional
 
-el cliente puede llamar al restaurante, y decidir que mesa quiere y la comida que desea pedir, el programa lo que va a hacer es registrar la reservacion y la comida, guardandola para dar un inventario de los consumos y las reservas que se hicieron en el dia.
-
-## **ALCANCE:**
-
-tendra alcance de los administrativos, en donde el administrador puede acceder a este programa y reservar las mesas por los clientes, generando una factura de su mesa. el nombre del cliente y el pedido de comida y bebida que se hizo.
-
-El sistema permitirá:
-- Registrar productos con código, nombre, precio y cantidad.
-- Validar que el código sea positivo y único, que el nombre no esté vacío, que el precio sea mayor que cero y que la cantidad no sea negativa.
-- Almacenar hasta 20 productos.
-- Mostrar la lista de productos registrados.
-- Buscar productos mediante su código.
-- Calcular el valor total del inventario, multiplicando el precio por la cantidad de cada producto.
-- Informar al usuario cuando los datos ingresados sean incorrectos o se intente superar la capacidad máxima.
-
-## **FUERA DE ALCANCE:** 
-
-fuera de nuestro alcance quedó que el programa sea para los clientes, en donde ellos mismos puedan reservar sus mesas, y agendar su pedido, en vez de eso tienen que llamar o acercarse al restaurante para hacer la reserva.
-
-La primera versión del Sistema de Inventario de un Restaurante se limitará al registro y consulta básica de productos. Por lo tanto, no incluirá las siguientes funcionalidades:
-- Gestión de usuarios: creación de cuentas, inicio de sesión, contraseñas o permisos diferenciados.
-- Persistencia de datos: conexión a bases de datos o almacenamiento permanente en archivos. La información se perderá al cerrar el programa.
-- Gestión de ventas: registro de pedidos, ventas, facturación o comprobantes.
-- Gestión de compras y proveedores: órdenes de compra, datos de proveedores o recepción de mercancía.
-- Control avanzado de existencias: alertas automáticas de productos agotados, fechas de vencimiento, lotes o movimientos históricos.
-- Reportes avanzados: generación o exportación de informes a Excel o PDF.
-- Interfaz gráfica o aplicación web: el sistema funcionará únicamente mediante la consola de Java.
-- Integración con otros sistemas: conexión con cajas registradoras, plataformas de pedidos o sistemas contables.
-
-## **INTEGRANTES Y RESPONSABILIDADES**
-
-INTEGRANTE 1 (Daniel Pérez): *es el encargado de crear las clases relacionadas con los productos, como la clase de bebida y la comida*
-
-INTEGRANTE 2 (Adrian felipe)
-
-## **CRONOGRAMAS:**
-1. **(5 de nov-6 de nov)** *analisis de sistema e implementacion del diseño, como la arquitectura*
-
-2. **(6 de nov - 7 de nov)** *se empieza con el desarrolo del modelo y los datos que se requieren.*
-
-3. **(8 de nov - 9 de nov)** *se crea el sistema como tal, con su codigo y que sea funcional*
-
-4. **(9 de nov - 10 de nov)** *pruebas, guardar datos y cierre del sistema, en donde se hace entrega final del proyecto*
+(10 de dic) pruebas, guardar datos y cierre del sistema, en donde se hace entrega final del proyecto
 
 se estima que cada dia se vaya creando una clase para la elaboracion del codigo en vs code, luego de esto, dedicar un dia para la creacion del diseño, que seria el diseño UML y la estructura que se va a utilizar.
 
-## **RIESGOS:**
+# 9. Riesgos principales
 
-|Riesgo|Probabilidad|Impacto|Acción preventiva|
-|------|------------|-------|-----------------|
-Retrasos en el desarrollo por falta de tiempo|	Alta|	Alto|	Distribuir las tareas y establecer fechas de entrega para cada funcionalidad.|
-Errores en el código Java|	Media|	Alto|	Realizar pruebas constantes para detectar y corregir errores.|
-Problemas al integrar las diferentes clases|	Alta|	Alto|	Definir previamente la estructura de las clases y unir los avances progresivamente.|
-Pérdida de información de los productos|	Media|	Alto|	Realizar copias de seguridad y verificar el almacenamiento de los datos.|
-Falta de coordinación entre los integrantes|	Media|	Alto|	Asignar responsabilidades específicas y mantener una comunicación constante.|
-Incumplimiento de las funcionalidades solicitadas|	Media|	Alto|	Priorizar las funciones esenciales: registrar, consultar, buscar y actualizar productos.|
-Errores al ingresar cantidades o precios|	Media|	Medio|	Implementar validaciones para evitar datos incorrectos o valores negativos.|
------------------------------------------------------
-
-
-
-
-
+| Riesgo | Probabilidad | Impacto | Acción preventiva |
+|---|---|---|---|
+| Dificultades al implementar las relaciones entre clases | Media | Alto | Diseñar previamente el diagrama UML y revisar las relaciones antes de programar. |
+| Errores al integrar los diferentes módulos | Alta | Alto | Realizar integraciones frecuentes y probar cada funcionalidad. |
+| Dificultades con la herencia y el polimorfismo | Media | Medio | Revisar los conceptos de POO y realizar pruebas con las clases involucradas. |
+| Falta de tiempo para completar todas las funcionalidades | Media | Alto | Priorizar los requisitos principales y distribuir las actividades. |
+| Disponibilidad limitada de los integrantes | Media | Medio | Establecer fechas de seguimiento y mantener comunicación entre el equipo. | 
+| Pérdida de información por cierre inesperado | Alta | Alto | Implementar un manejo adecuado de excepciones y documentar que la información no se conserva después de cerrar el aplicativo. |
+| Desactualización del diagrama UML | Media | Medio | Mantener actualizado el diagrama UML conforme se realicen modificaciones en las clases, atributos y métodos del proyecto. |
