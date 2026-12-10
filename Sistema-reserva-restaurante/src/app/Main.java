@@ -794,4 +794,5 @@ class Pedido {
         System.out.println("TOTAL: $" + calcularTotal());
         System.out.println("--------------------------------");
     }
+}
 
