@@ -1,3 +1,4 @@
+
 package repository;
 
 import java.util.ArrayList;
@@ -11,8 +12,13 @@ public class MesaRepository {
         this.mesas = new ArrayList<>();
     }
 
-    public void guardar(Mesa mesa) {
+    public boolean guardar(Mesa mesa) {
+        if (mesa == null || buscarPorNumero(mesa.getNumero()) != null) {
+            return false;
+        }
+
         mesas.add(mesa);
+        return true;
     }
 
     public Mesa buscarPorNumero(int numero) {
@@ -25,7 +31,22 @@ public class MesaRepository {
     }
 
     public ArrayList<Mesa> listarTodas() {
-        return mesas;
+        return new ArrayList<>(mesas);
+    }
+
+    public boolean actualizar(Mesa mesaActualizada) {
+        if (mesaActualizada == null) {
+            return false;
+        }
+
+        for (int i = 0; i < mesas.size(); i++) {
+            if (mesas.get(i).getNumero() == mesaActualizada.getNumero()) {
+                mesas.set(i, mesaActualizada);
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public boolean eliminar(int numero) {
@@ -39,4 +60,5 @@ public class MesaRepository {
         return false;
     }
 }
+
 

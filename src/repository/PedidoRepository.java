@@ -1,3 +1,4 @@
+
 package repository;
 
 import java.util.ArrayList;
@@ -11,8 +12,13 @@ public class PedidoRepository {
         this.pedidos = new ArrayList<>();
     }
 
-    public void guardar(Pedido pedido) {
+    public boolean guardar(Pedido pedido) {
+        if (pedido == null || buscarPorCodigo(pedido.getCodigo()) != null) {
+            return false;
+        }
+
         pedidos.add(pedido);
+        return true;
     }
 
     public Pedido buscarPorCodigo(int codigo) {
@@ -25,7 +31,22 @@ public class PedidoRepository {
     }
 
     public ArrayList<Pedido> listarTodos() {
-        return pedidos;
+        return new ArrayList<>(pedidos);
+    }
+
+    public boolean actualizar(Pedido pedidoActualizado) {
+        if (pedidoActualizado == null) {
+            return false;
+        }
+
+        for (int i = 0; i < pedidos.size(); i++) {
+            if (pedidos.get(i).getCodigo() == pedidoActualizado.getCodigo()) {
+                pedidos.set(i, pedidoActualizado);
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public boolean eliminar(int codigo) {
@@ -38,13 +59,5 @@ public class PedidoRepository {
 
         return false;
     }
-
-    public void actualizar(Pedido pedidoActualizado) {
-        for (int i = 0; i < pedidos.size(); i++) {
-            if (pedidos.get(i).getCodigo() == pedidoActualizado.getCodigo()) {
-                pedidos.set(i, pedidoActualizado);
-                return;
-            }
-        }
-    }
 }
+

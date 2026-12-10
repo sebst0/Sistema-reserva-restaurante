@@ -1,3 +1,4 @@
+
 package repository;
 
 import java.util.ArrayList;
@@ -11,8 +12,13 @@ public class ProductoRepository {
         this.productos = new ArrayList<>();
     }
 
-    public void guardar(Producto producto) {
+    public boolean guardar(Producto producto) {
+        if (producto == null || buscarPorCodigo(producto.getCodigo()) != null) {
+            return false;
+        }
+
         productos.add(producto);
+        return true;
     }
 
     public Producto buscarPorCodigo(int codigo) {
@@ -25,7 +31,22 @@ public class ProductoRepository {
     }
 
     public ArrayList<Producto> listarTodos() {
-        return productos;
+        return new ArrayList<>(productos);
+    }
+
+    public boolean actualizar(Producto productoActualizado) {
+        if (productoActualizado == null) {
+            return false;
+        }
+
+        for (int i = 0; i < productos.size(); i++) {
+            if (productos.get(i).getCodigo() == productoActualizado.getCodigo()) {
+                productos.set(i, productoActualizado);
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public boolean eliminar(int codigo) {
@@ -38,13 +59,5 @@ public class ProductoRepository {
 
         return false;
     }
-
-    public void actualizar(Producto productoActualizado) {
-        for (int i = 0; i < productos.size(); i++) {
-            if (productos.get(i).getCodigo() == productoActualizado.getCodigo()) {
-                productos.set(i, productoActualizado);
-                return;
-            }
-        }
-    }
 }
+
