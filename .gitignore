@@ -1,2 +1,7 @@
 .vscode/
 bin/
+out/
+out8/
+*.class
+*.jar
+*.log
