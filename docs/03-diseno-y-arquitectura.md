@@ -127,17 +127,51 @@ conocer el tipo concreto, y en `ProductoService`, que filtra por `getCategoria()
 
 ## 3.7. Diagrama de casos de uso
 
-Los actores son **Administrador** y **Mesero**. Ambos acceden al menú principal; el
-administrador usa productos y ventas, el mesero usa mesas y pedidos.
+Los actores del sistema son dos: **Administrador** y **Mesero**. Ambos acceden al
+menú principal; el administrador gestiona el menú de productos y consulta las
+ventas, mientras que el mesero gestiona las mesas y los pedidos.
 
-```text
-                 +----------------------------------+
-                 |            FoodControl           |
-   Administrador | (Gestionar productos)            |
-        o------->| (Consultar ventas)               |
-                 | (Gestionar mesas)                |
-      Mesero o-->| (Registrar pedido)               |
-                 | (Actualizar estado de pedido)     |
-                 | (Cancelar pedido)                |
-                 +----------------------------------+
+El diagrama se mantiene como código PlantUML para poder editarlo junto con el
+diagrama de clases.
+
+```plantuml
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Administrador" as Admin
+actor "Mesero" as Mesero
+
+rectangle FoodControl {
+  usecase "Gestionar productos" as UC01
+  usecase "Consultar ventas" as UC02
+  usecase "Gestionar mesas" as UC03
+  usecase "Registrar pedido" as UC04
+  usecase "Actualizar estado de pedido" as UC05
+  usecase "Cancelar pedido" as UC06
+}
+
+Admin --> UC01
+Admin --> UC02
+Mesero --> UC03
+Mesero --> UC04
+Mesero --> UC05
+Mesero --> UC06
+@enduml
 ```
+
+### Casos de uso textuales
+
+| Código | Caso de uso | Actor | Precondición | Resultado |
+|---|---|---|---|---|
+| CU-01 | Gestionar productos | Administrador | — | El producto queda registrado, actualizado o eliminado del menú; el código debe ser único. |
+| CU-02 | Consultar ventas | Administrador | Al menos un pedido entregado | Se listan las ventas con su total y el acumulado del día. |
+| CU-03 | Gestionar mesas | Mesero | — | La mesa cambia entre disponible y ocupada dentro del rango 1..8. |
+| CU-04 | Registrar pedido | Mesero | La mesa está ocupada | El pedido queda asociado a la mesa con al menos un producto y su total calculado. |
+| CU-05 | Actualizar estado de pedido | Mesero | El pedido existe y no está finalizado | El pedido avanza a Listo o Entregado; al entregarse se libera la mesa y se registra la venta. |
+| CU-06 | Cancelar pedido | Mesero | El pedido no está entregado | El pedido queda cancelado y las existencias vuelven a su valor anterior. |
+
+La correspondencia con las historias de usuario está en
+[`02-requisitos-y-analisis.md`](02-requisitos-y-analisis.md#historias-de-usuario):
+CU-01 con HU-01 y HU-02, CU-03 con HU-03, CU-04 con HU-04, CU-05 y CU-06 con HU-05,
+y CU-02 con HU-07.
