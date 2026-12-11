@@ -1,16 +1,16 @@
+
 package service;
 
-import java.util.List;
-
 import exception.NegocioException;
+import java.util.List;
 import model.Mesa;
 import repository.MesaRepository;
 
 /** Reglas de negocio de las mesas del restaurante. */
 public class MesaService {
 
-    private static final int MESA_MINIMA = 1;
-    private static final int MESA_MAXIMA = 8;
+    public static final int MESA_MINIMA = 1;
+    public static final int MESA_MAXIMA = 8;
 
     private final MesaRepository repository;
 

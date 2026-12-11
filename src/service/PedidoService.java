@@ -1,8 +1,7 @@
 package service;
 
-import java.util.List;
-
 import exception.NegocioException;
+import java.util.List;
 import model.DetallePedido;
 import model.EstadoPedido;
 import model.Mesa;
@@ -14,10 +13,9 @@ import repository.PedidoRepository;
 import repository.ProductoRepository;
 import repository.VentaRepository;
 
-/**
- * Reglas de negocio de los pedidos: creacion, adicion de productos,
- * cambios de estado, cancelacion y generacion de la venta asociada.
- */
+
+ // Reglas de negocio de los pedidos: 
+
 public class PedidoService {
 
     private static final int CANTIDAD_MINIMA = 1;
@@ -38,7 +36,10 @@ public class PedidoService {
         this.ventaRepository = ventaRepository;
     }
 
-    /** Crea un pedido en memoria asociado a una mesa reservada. */
+    /**
+     * Crea un pedido en memoria asociado a una mesa reservada.
+     * RN-02: una mesa con un pedido activo no puede recibir otro pedido.
+     */
     public Pedido iniciarPedido(int numeroMesa) throws NegocioException {
         Mesa mesa = mesaRepository.buscarPorNumero(numeroMesa);
 
@@ -51,10 +52,17 @@ public class PedidoService {
             );
         }
 
+        Pedido activo = buscarPedidoActivo(mesa);
+        if (activo != null) {
+            throw new NegocioException(
+                "La mesa " + numeroMesa + " ya tiene un pedido activo (pedido "
+                + activo.getCodigo() + ")."
+            );
+        }
+
         return new Pedido(pedidoRepository.siguienteCodigo(), mesa);
     }
 
-    /** Agrega una linea al pedido validando existencias disponibles. */
     public void agregarProducto(Pedido pedido, int codigoProducto, int cantidad)
                                 throws NegocioException {
 
@@ -84,8 +92,7 @@ public class PedidoService {
     }
 
     /**
-     * Valida el pedido completo, descuenta existencias y lo registra.
-     * Un pedido sin productos no puede confirmarse.
+     * Valida el pedido completo
      */
     public void confirmarPedido(Pedido pedido) throws NegocioException {
         if (pedido == null) {
@@ -124,10 +131,7 @@ public class PedidoService {
         return pedido;
     }
 
-    /**
-     * Avanza el estado del pedido. Solo se permite avanzar, nunca retroceder,
-     * y un pedido solo puede entregarse cuando esta listo.
-     */
+     
     public void cambiarEstado(int codigo, EstadoPedido nuevoEstado) throws NegocioException {
         Pedido pedido = buscar(codigo);
 
@@ -156,14 +160,14 @@ public class PedidoService {
         pedido.setEstado(nuevoEstado);
 
         if (nuevoEstado == EstadoPedido.ENTREGADO) {
-            pedido.getMesa().liberar();
+            liberarMesaSiCorresponde(pedido.getMesa());
             ventaRepository.guardar(new Venta(ventaRepository.siguienteCodigo(), pedido));
         }
     }
 
     /**
      * Cancela un pedido no finalizado, devuelve las existencias al
-     * inventario y libera la mesa.
+     * inventario y libera la mesa si no tiene otros pedidos activos (RN-04).
      */
     public void cancelar(int codigo) throws NegocioException {
         Pedido pedido = buscar(codigo);
@@ -179,6 +183,22 @@ public class PedidoService {
         }
 
         pedido.setEstado(EstadoPedido.CANCELADO);
-        pedido.getMesa().liberar();
+        liberarMesaSiCorresponde(pedido.getMesa());
+    }
+
+    private Pedido buscarPedidoActivo(Mesa mesa) {
+        for (Pedido pedido : pedidoRepository.listarTodos()) {
+            boolean esDeLaMesa = pedido.getMesa().getNumero() == mesa.getNumero();
+            if (esDeLaMesa && !pedido.getEstado().esFinal()) {
+                return pedido;
+            }
+        }
+        return null;
+    }
+
+    private void liberarMesaSiCorresponde(Mesa mesa) {
+        if (buscarPedidoActivo(mesa) == null) {
+            mesa.liberar();
+        }
     }
 }

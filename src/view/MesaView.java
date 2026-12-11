@@ -1,8 +1,8 @@
+
 package view;
 
-import java.util.List;
-
 import exception.NegocioException;
+import java.util.List;
 import model.Mesa;
 import service.MesaService;
 
@@ -90,7 +90,10 @@ public class MesaView {
     }
 
     private void registrar() throws NegocioException {
-        int numero = consola.leerEntero("Numero de la nueva mesa (1 a 8): ");
+        int numero = consola.leerEntero(
+            "Numero de la nueva mesa (" + MesaService.MESA_MINIMA
+            + " a " + MesaService.MESA_MAXIMA + "): "
+        );
 
         mesaService.registrar(numero);
         consola.imprimir("Mesa " + numero + " registrada correctamente.");
