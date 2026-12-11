@@ -41,7 +41,7 @@
 
 | Diseño inicial | Versión entregada | Motivo |
 | --- | --- | --- |
-| Un único `Main.java` con todas las clases | Cinco capas separadas y 24 archivos | Cumplir la arquitectura multicapa y separar responsabilidades |
+| Un único `Main.java` con todas las clases | Cinco capas separadas y 26 archivos | Cumplir la arquitectura multicapa y separar responsabilidades |
 | Estado del pedido y de la mesa como `String` | Enumeraciones `EstadoPedido` y `EstadoMesa` | Evitar errores de tipeo y permitir comparar estados |
 | `Venta` y `VentaRepository` declarados pero sin uso | La venta se genera automáticamente al entregar el pedido | Cumplir RF-07 y RN-06 |
 | `Producto` sin descripción | Atributo `descripcion` agregado | RF-01 lo exige explícitamente |
@@ -86,4 +86,5 @@
   `codigo-java`), luego consolidadas en una rama de integración y finalmente en `main`.
 - Los archivos compilados (`out/`, `bin/`, `*.class`) están excluidos por `.gitignore`.
 - Pendiente para el equipo: completar en `docs/01-planeacion.md` los nombres de los
-  integrantes junto a cada rol definido.
+  integrantes junto a cada rol definido. *(Resuelto: el proyecto quedó a cargo de un
+  único integrante, registrado en la sección 7 de ese documento.)*

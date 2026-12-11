@@ -43,13 +43,16 @@ Desarrollar FoodControl, un sistema de gestión de restaurantes en Java que medi
 
 # 7. Integrantes y responsabilidades
 
-1. Líder del Proyecto: Coordinación de las actividades del equipo, organización del cronograma, supervisión de los avances y verificación del cumplimiento de los objetivos establecidos.
+El proyecto fue desarrollado por un único integrante, que asumió la totalidad de
+los roles del ciclo de vida:
 
-2. Desarrollador de Lógica y Datos: Diseño e implementación de las clases del modelo, gestión de estructuras de datos y desarrollo de las funcionalidades relacionadas con el registro, consulta, modificación y eliminación de productos.
+| Integrante | Rol | Responsabilidades |
+|---|---|---|
+| Juan Sebastián Cabarca Navarro | Coordinación y desarrollo | Levantamiento de requisitos, diseño UML y de arquitectura, implementación del modelo, repositorios, reglas de negocio y presentación, pruebas funcionales y documentación del SDLC. |
 
-3. Desarrollador de Funcionalidades: Implementación de la gestión de mesas, registro y administración de pedidos, cálculo de totales de consumo y desarrollo de las reglas de negocio del restaurante.
-
-4. Responsable de Calidad y Documentación: Elaboración y actualización de la documentación, diseño del diagrama UML, ejecución de pruebas, verificación del funcionamiento del sistema y apoyo en la integración de los componentes del aplicativo.
+Las actividades que normalmente se repartirían entre varios integrantes se
+desarrollaron de forma secuencial: análisis y diseño, implementación por capas y
+finalmente pruebas y documentación (ver el cronograma de la sección 8).
 
 # 8. Cronograma
 

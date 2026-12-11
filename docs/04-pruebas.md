@@ -11,7 +11,7 @@ el usuario.
 | Elemento | Valor |
 | --- | --- |
 | Lenguaje | Java |
-| Compilación | `javac -encoding UTF-8 -d out src/**/*.java` |
+| Compilación | `javac --release 8 -encoding UTF-8 -d out` sobre todos los `.java` de `src/` (ver el README) |
 | Ejecución | `java -cp out app.Main` |
 | Sistema operativo | Windows 11 |
 | Fecha de ejecución | 10 de diciembre de 2026 |
