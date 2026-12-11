@@ -1,8 +1,8 @@
+
 package view;
 
-import java.util.List;
-
 import exception.NegocioException;
+import java.util.List;
 import model.EstadoPedido;
 import model.Pedido;
 import model.Producto;
@@ -15,6 +15,8 @@ public class PedidoView {
 
     private static final int OPCION_VOLVER = 5;
     private static final int CODIGO_FIN = 0;
+    private static final int ESTADO_MINIMO = 1;
+    private static final int ESTADO_MAXIMO = 4;
 
     private final PedidoService pedidoService;
     private final ProductoService productoService;
@@ -125,7 +127,7 @@ public class PedidoView {
         consola.imprimir("3. Listo");
         consola.imprimir("4. Entregado");
 
-        int opcion = consola.leerEnteroEntre("Nuevo estado: ", 1, 4);
+        int opcion = consola.leerEnteroEntre("Nuevo estado: ", ESTADO_MINIMO, ESTADO_MAXIMO);
         EstadoPedido nuevoEstado = mapEstado(opcion);
 
         pedidoService.cambiarEstado(codigo, nuevoEstado);
@@ -172,3 +174,4 @@ public class PedidoView {
         }
     }
 }
+ 

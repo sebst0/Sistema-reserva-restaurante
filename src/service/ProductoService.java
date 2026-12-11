@@ -1,9 +1,8 @@
 package service;
 
+import exception.NegocioException;
 import java.util.ArrayList;
 import java.util.List;
-
-import exception.NegocioException;
 import model.Bebida;
 import model.Plato;
 import model.Producto;
@@ -16,7 +15,8 @@ import repository.ProductoRepository;
 public class ProductoService {
 
     private static final int CODIGO_MINIMO = 1;
-    private static final double PRECIO_MINIMO = 1.0;
+
+    private static final double PRECIO_LIMITE_INFERIOR = 0.0;
     private static final int EXISTENCIA_MINIMA = 0;
     private static final int MILILITROS_MINIMOS = 1;
 
@@ -127,7 +127,7 @@ public class ProductoService {
         if (descripcion == null || descripcion.trim().isEmpty()) {
             throw new NegocioException("La descripcion del producto no puede estar vacia.");
         }
-        if (precio < PRECIO_MINIMO) {
+        if (precio <= PRECIO_LIMITE_INFERIOR) {
             throw new NegocioException("El precio del producto debe ser mayor que cero.");
         }
         if (existencia < EXISTENCIA_MINIMA) {
