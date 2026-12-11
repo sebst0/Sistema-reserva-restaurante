@@ -36,9 +36,13 @@ valor total.
 
 ## Integrantes y responsabilidades
 
-| Integrante | Responsabilidad |
-| --- | --- |
-| **Juan Sebastián Cabarca Navarro** — [`sebst0`](https://github.com/sebst0) | Coordinación, levantamiento de requisitos, diseño UML y arquitectura, desarrollo del modelo, lógica de negocio, presentación, pruebas y documentación. |
+- **Juan Sebastián Cabarca Navarro** — [`sebst0`](https://github.com/sebst0)
+  - cod: 0192821
+  - Coordinación, levantamiento de requisitos, diseño UML y arquitectura, desarrollo del modelo, lógica de negocio, presentación, pruebas y documentación.
+
+- **Santiago Sánchez Gómez** — [`san16carpin11-svg`](https://github.com/san16carpin11-svg)
+  - cod: 0192834
+  - Diagrama de casos de uso y revisión de la documentación del SDLC.
 
 El detalle de roles por actividad está en
 [`docs/01-planeacion.md`](docs/01-planeacion.md#7-integrantes-y-responsabilidades).

@@ -86,5 +86,5 @@
   `codigo-java`), luego consolidadas en una rama de integración y finalmente en `main`.
 - Los archivos compilados (`out/`, `bin/`, `*.class`) están excluidos por `.gitignore`.
 - Pendiente para el equipo: completar en `docs/01-planeacion.md` los nombres de los
-  integrantes junto a cada rol definido. *(Resuelto: el proyecto quedó a cargo de un
-  único integrante, registrado en la sección 7 de ese documento.)*
+  integrantes junto a cada rol definido. *(Resuelto: los integrantes y sus códigos
+  están registrados en la sección 7 de ese documento.)*

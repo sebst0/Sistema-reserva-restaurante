@@ -43,12 +43,16 @@ Desarrollar FoodControl, un sistema de gestión de restaurantes en Java que medi
 
 # 7. Integrantes y responsabilidades
 
-El proyecto fue desarrollado por un único integrante, que asumió la totalidad de
-los roles del ciclo de vida:
+El proyecto fue desarrollado por dos integrantes con roles diferenciados: la
+implementación del sistema y la documentación del ciclo de vida:
 
-| Integrante | Rol | Responsabilidades |
-|---|---|---|
-| Juan Sebastián Cabarca Navarro | Coordinación y desarrollo | Levantamiento de requisitos, diseño UML y de arquitectura, implementación del modelo, repositorios, reglas de negocio y presentación, pruebas funcionales y documentación del SDLC. |
+- **Juan Sebastián Cabarca Navarro**
+  - cod: 0192821
+  - Coordinación y desarrollo. Levantamiento de requisitos, diseño UML y de arquitectura, implementación del modelo, repositorios, reglas de negocio y presentación, pruebas funcionales y documentación del SDLC.
+
+- **Santiago Sánchez Gómez**
+  - cod: 0192834
+  - Documentación y diseño. Elaboración del diagrama de casos de uso y revisión de la documentación del ciclo de vida.
 
 Las actividades que normalmente se repartirían entre varios integrantes se
 desarrollaron de forma secuencial: análisis y diseño, implementación por capas y
