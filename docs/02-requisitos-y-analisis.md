@@ -173,4 +173,4 @@ Criterio de aceptación: El sistema debe multiplicar correctamente el precio de 
 HU-07. Consulta de ventas
 Como administrador del restaurante, quiero consultar las ventas generadas por los pedidos finalizados, para conocer el total de los ingresos registrados en el sistema.
 
-Criterio de aceptación: El sistema debe mostrar los pedidos finalizados y calcular el total acumulado sin incluir pedidos pendientes o cancelados.
+Criterio de aceptación: El sistema debe mostrar los pedidos finalizados y calcular el total acumulado sin incluir pedidos pendientes o cancelados en el dia.
